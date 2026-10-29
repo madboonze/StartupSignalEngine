@@ -1,0 +1,21 @@
+
+# Historical daily mention counts
+historical_mentions = [10, 12, 11, 13, 12, 14, 12]
+
+# Today's observed count
+today_mentions = 18
+
+# Calculate the average historical count
+baseline = sum(historical_mentions) / len(historical_mentions)
+
+# Compare today with the baseline
+growth_multiple = today_mentions / baseline
+percentage_increase = (
+    (today_mentions - baseline) / baseline
+) * 100
+
+print("Historical baseline:", baseline)
+print("Today's mentions:", today_mentions)
+print("Growth multiple:", growth_multiple)
+print("Percentage increase:", percentage_increase)
+
