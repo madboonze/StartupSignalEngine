@@ -1,0 +1,22 @@
+
+services:
+  db:
+    image: postgres:17
+    container_name: startup_signal_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: signal_user
+      POSTGRES_PASSWORD: local_dev_password
+      POSTGRES_DB: startup_signal
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U signal_user -d startup_signal"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:

@@ -1,0 +1,54 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: postgres:17
+        env:
+          POSTGRES_USER: signal_user
+          POSTGRES_PASSWORD: local_dev_password
+          POSTGRES_DB: startup_signal
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U signal_user -d startup_signal"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql+psycopg://signal_user:local_dev_password@127.0.0.1:5432/startup_signal
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install -e ".[dev]"
+      - run: pytest   # built-in SQLite
+      - run: pytest   # PostgreSQL
+        env:
+          TEST_DATABASE_URL: postgresql+psycopg://signal_user:local_dev_password@127.0.0.1:5432/startup_signal_test
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run: { working-directory: web }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npm run build
+  mac-app:
+    needs: [backend, web]
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: ./scripts/build_app.sh
+      - run: '"dist/Startup Signal Terminal.app/Contents/MacOS/StartupSignalTerminal" --smoke-test'
+        env: { SST_DATA_DIR: "${{ runner.temp }}/sst" }
+      - run: ditto -c -k --keepParent "dist/Startup Signal Terminal.app" StartupSignalTerminal-mac.zip
+      - uses: actions/upload-artifact@v4
+        with: { name: StartupSignalTerminal-mac, path: StartupSignalTerminal-mac.zip }

@@ -1,0 +1,16 @@
+source,source_post_id,author_id,text,published_at,company_mention,sentiment_label,intent_label
+demo,001,u1,"NovaAI is useful for drafting emails",2026-10-20T10:00:00Z,NovaAI,positive,positive_recommendation
+demo,002,u2,"Nova AI saved me time",2026-10-20T11:00:00Z,Nova AI,positive,positive_recommendation
+demo,003,u3,"I have a bug exporting from NovaAI",2026-10-21T09:00:00Z,NovaAI,negative,complaint_bug
+demo,004,u4,"NovaAI is interesting",2026-10-22T12:00:00Z,novaai.com,neutral,product_mention
+demo,005,u5,"Nova AI helped my team",2026-10-23T12:00:00Z,Nova AI,positive,positive_recommendation
+demo,006,u6,"NovaAI is worth trying",2026-10-24T12:00:00Z,NovaAI,positive,positive_recommendation
+demo,007,u7,"NovaAI is getting attention",2026-10-25T12:00:00Z,NovaAI,neutral,product_mention
+demo,008,u8,"NovaAI is excellent",2026-10-26T12:00:00Z,NovaAI,positive,positive_recommendation
+demo,009,u9,"NovaAI is excellent",2026-10-26T13:00:00Z,NovaAI,positive,positive_recommendation
+demo,010,u10,"NovaAI is excellent",2026-10-26T14:00:00Z,NovaAI,positive,positive_recommendation
+demo,011,u11,"NovaAI is excellent",2026-10-26T15:00:00Z,NovaAI,positive,positive_recommendation
+demo,012,u12,"NovaAI is excellent",2026-10-26T16:00:00Z,NovaAI,positive,positive_recommendation
+demo,013,u13,"NovaAI is excellent",2026-10-26T17:00:00Z,NovaAI,positive,positive_recommendation
+demo,014,u14,"NovaAI is excellent",2026-10-26T18:00:00Z,NovaAI,positive,positive_recommendation
+demo,015,u15,"NovaAI is excellent",2026-10-26T19:00:00Z,NovaAI,positive,positive_recommendation
