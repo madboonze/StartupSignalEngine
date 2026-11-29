@@ -107,3 +107,9 @@ Required columns: `source, source_post_id, author_id, text, published_at, compan
 Signals are research leads, not investment advice.
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). No open-source license has been chosen yet.
+Try it (Apple-silicon Macs)
+Download StartupSignalTerminal-mac.zip from the latest release and unzip it.
+Open Startup Signal Terminal.
+This is an unnotarized student project, so macOS may block it. If you're comfortable running it, go to System Settings → Privacy & Security and choose Open Anyway.
+Type DEMO and press Enter, then try quillbyte, SIG and HELP.
+
